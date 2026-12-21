@@ -1,0 +1,27 @@
+import { MapPin } from "lucide-react";
+import { AREAS, BUSINESS } from "../data";
+
+export function Areas() {
+  return (
+    <section id="areas" className="on-light bg-alabaster py-20 sm:py-28">
+      <div className="container-x grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+        <div>
+          <p className="eyebrow reveal text-amber-700">Service area</p>
+          <h2 className="reveal mt-3 text-4xl font-bold leading-[1.05] text-slate-900 sm:text-5xl" style={{ ["--d" as string]: "70ms" }}>Based in Douglas. Working across the whole Island.</h2>
+          <p className="reveal mt-5 max-w-lg text-lg leading-relaxed text-slate-650" style={{ ["--d" as string]: "140ms" }}>Wired Electrical Services is based at {BUSINESS.addressShort} and serves the entire Isle of Man, from Ramsey in the north to Port Erin in the south, and everywhere in between.</p>
+          <p className="reveal mt-6 inline-flex items-center gap-2 rounded-xl bg-ink-900 px-4 py-3 text-sm text-white" style={{ ["--d" as string]: "200ms" }}><MapPin className="h-4 w-4 text-amber-500" aria-hidden="true" />{BUSINESS.address}</p>
+        </div>
+        <div className="reveal rounded-3xl border border-slate-200 bg-white p-6 shadow-card sm:p-8" style={{ ["--d" as string]: "120ms" }}>
+          <ul className="flex flex-wrap gap-2.5">
+            {AREAS.map((a) => (
+              <li key={a} className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-alabaster px-4 py-2 text-[0.95rem] font-medium text-slate-900 transition hover:border-amber-500 hover:bg-amber-500/10">
+                <span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true" />{a}
+              </li>
+            ))}
+            <li className="inline-flex items-center rounded-full bg-ink-900 px-4 py-2 text-[0.95rem] font-medium text-amber-400">…and surrounding areas</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}

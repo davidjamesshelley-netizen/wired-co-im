@@ -1,0 +1,82 @@
+import { useCallback, useEffect, useState } from "react";
+import { Header } from "./components/Header";
+import { Hero } from "./components/Hero";
+import { Services } from "./components/Services";
+import { Why } from "./components/Why";
+import { Reviews } from "./components/Reviews";
+import { Areas } from "./components/Areas";
+import { FAQ } from "./components/FAQ";
+import { QuoteForm } from "./components/QuoteForm";
+import { Footer } from "./components/Footer";
+import { MobileBar } from "./components/MobileBar";
+import { CookieBanner } from "./components/CookieBanner";
+import { Privacy } from "./components/Privacy";
+import { useReveal } from "./components/useReveal";
+
+const isPrivacy = (p: string) => p.replace(/\/+$/, "") === "/privacy";
+
+function scrollToHash(hash: string) {
+  if (!hash || hash === "#") { window.scrollTo({ top: 0 }); return; }
+  const el = document.getElementById(hash.slice(1));
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+export default function App() {
+  const [path, setPath] = useState(window.location.pathname);
+  const [service, setService] = useState("");
+  const privacy = isPrivacy(path);
+  useReveal(privacy);
+
+  useEffect(() => {
+    const onPop = () => setPath(window.location.pathname);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  useEffect(() => {
+    document.title = privacy ? "Privacy Policy | Wired Electrical Services" : "Electrician Isle of Man | Wired Electrical Services, Douglas";
+    if (!privacy && window.location.hash) setTimeout(() => scrollToHash(window.location.hash), 60);
+  }, [privacy]);
+
+  const navigate = useCallback((href: string) => {
+    const [rawPath, hash = ""] = href.split("#");
+    const target = rawPath || "/";
+    const fullHash = hash ? `#${hash}` : "";
+    if (target !== window.location.pathname) {
+      window.history.pushState({}, "", target + fullHash);
+      setPath(target);
+      if (!fullHash) window.scrollTo({ top: 0 });
+    } else {
+      window.history.pushState({}, "", target + fullHash);
+      scrollToHash(fullHash);
+    }
+  }, []);
+
+  const enquire = useCallback((title: string) => {
+    setService(title);
+    window.history.replaceState({}, "", "/#quote");
+    scrollToHash("#quote");
+  }, []);
+
+  return (
+    <>
+      <Header onNavigate={navigate} />
+      {privacy ? (
+        <Privacy onNavigate={navigate} />
+      ) : (
+        <main id="main">
+          <Hero />
+          <Services onEnquire={enquire} />
+          <Why />
+          <Reviews />
+          <Areas />
+          <FAQ />
+          <QuoteForm service={service} onServiceChange={setService} onNavigate={navigate} />
+        </main>
+      )}
+      <Footer onNavigate={navigate} />
+      <MobileBar onQuote={() => (privacy ? navigate("/#quote") : scrollToHash("#quote"))} />
+      <CookieBanner onNavigate={navigate} />
+    </>
+  );
+}

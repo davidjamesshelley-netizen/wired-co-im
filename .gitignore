@@ -1,0 +1,8 @@
+node_modules
+dist
+.wrangler
+.claude
+.remember
+.DS_Store
+*.log
+BUILD_SPEC.md
