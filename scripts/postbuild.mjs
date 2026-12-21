@@ -28,4 +28,7 @@ html = html.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/
 
 mkdirSync(join(dist, "privacy"), { recursive: true });
 writeFileSync(join(dist, "privacy", "index.html"), html);
-console.log("postbuild: wrote dist/privacy/index.html");
+// Cloudflare Pages 308-redirects /privacy -> /privacy/ for directory indexes;
+// a sibling privacy.html lets /privacy itself return 200 with these tags.
+writeFileSync(join(dist, "privacy.html"), html);
+console.log("postbuild: wrote dist/privacy/index.html and dist/privacy.html");
