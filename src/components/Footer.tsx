@@ -1,6 +1,7 @@
 import { Facebook, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BUSINESS } from "../data";
 import { Logo } from "./Logo";
+import { openCookiePreferences } from "./CookieBanner";
 
 const QUICK = [["Services", "/#services"], ["Why Dan", "/#why-wired"], ["Reviews", "/#reviews"], ["Areas", "/#areas"], ["FAQ", "/#faq"], ["Get a Quote", "/#quote"]];
 
@@ -19,6 +20,7 @@ export function Footer({ onNavigate }: { onNavigate: (href: string) => void }) {
           <ul className="mt-4">
             {QUICK.map(([l, h]) => <li key={h}><a href={h} onClick={(e) => { e.preventDefault(); onNavigate(h); }} className={link}>{l}</a></li>)}
             <li><a href="/privacy" onClick={(e) => { e.preventDefault(); onNavigate("/privacy"); }} className={link}>Privacy Policy</a></li>
+            <li><button type="button" onClick={openCookiePreferences} className={link}>Cookie preferences</button></li>
           </ul>
         </nav>
         <div>

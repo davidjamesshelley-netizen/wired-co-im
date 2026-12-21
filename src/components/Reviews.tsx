@@ -1,10 +1,11 @@
-import { ExternalLink, Star } from "lucide-react";
+import { ExternalLink, Facebook } from "lucide-react";
 import { BUSINESS, REVIEWS } from "../data";
 
-function Stars() {
+function RecommendedBadge() {
   return (
-    <span className="flex gap-0.5" role="img" aria-label="Recommended">
-      {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-4 w-4 fill-amber-500 text-amber-500" aria-hidden="true" />)}
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-900 px-3 py-1 text-xs font-semibold text-white">
+      <Facebook className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+      Recommended on Facebook
     </span>
   );
 }
@@ -32,7 +33,7 @@ export function Reviews() {
             <li key={r.name} className="reveal" style={{ ["--d" as string]: `${(i % 3) * 80}ms` }}>
               <figure className="relative rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
                 <span className="pointer-events-none absolute right-5 top-2 select-none font-display text-7xl leading-none text-amber-500/20" aria-hidden="true">&rdquo;</span>
-                <Stars />
+                <RecommendedBadge />
                 <blockquote className="mt-4 text-[1.02rem] leading-relaxed text-slate-900">&ldquo;{r.text}&rdquo;</blockquote>
                 <figcaption className="mt-5 flex items-center gap-3 border-t border-slate-100 pt-4">
                   <span className="grid h-9 w-9 place-items-center rounded-full bg-ink-900 font-display text-sm font-bold text-amber-400" aria-hidden="true">{r.name.charAt(0)}</span>

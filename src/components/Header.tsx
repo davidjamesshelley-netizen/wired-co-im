@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 import { BUSINESS } from "../data";
 import { Logo } from "./Logo";
@@ -11,9 +11,11 @@ const LINKS = [
   { href: "/#faq", label: "FAQ" },
 ];
 
-export function Header({ onNavigate }: { onNavigate: (href: string) => void }) {
+export function Header({ onNavigate, solid = false }: { onNavigate: (href: string) => void; solid?: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 12);
@@ -23,14 +25,27 @@ export function Header({ onNavigate }: { onNavigate: (href: string) => void }) {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    firstLinkRef.current?.focus();
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
     window.addEventListener("keydown", esc);
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", esc);
     };
   }, [open]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const close = () => mq.matches && setOpen(false);
+    mq.addEventListener("change", close);
+    return () => mq.removeEventListener("change", close);
+  }, []);
 
   const go = (e: React.MouseEvent, href: string) => {
     e.preventDefault();
@@ -39,7 +54,7 @@ export function Header({ onNavigate }: { onNavigate: (href: string) => void }) {
   };
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled || open ? "bg-ink-950/92 backdrop-blur-xl shadow-[0_1px_0_rgba(255,255,255,.07)]" : "bg-transparent"}`} style={{ height: "var(--header-h)" }}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${solid || scrolled || open ? "bg-ink-950 shadow-[0_1px_0_rgba(255,255,255,.08),0_8px_24px_-12px_rgba(0,0,0,.6)]" : "bg-transparent"}`} style={{ height: "var(--header-h)" }}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-amber-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-ink-950">Skip to content</a>
       <div className="container-x flex h-full items-center justify-between gap-4">
         <a href="/" onClick={(e) => go(e, "/")} aria-label="Wired Electrical Services, home"><Logo /></a>
@@ -59,17 +74,17 @@ export function Header({ onNavigate }: { onNavigate: (href: string) => void }) {
             {BUSINESS.phoneDisplay}
           </a>
           <a href="/#quote" onClick={(e) => go(e, "/#quote")} className="btn btn-amber hidden !min-h-[2.6rem] !px-5 sm:inline-flex">Get a Quote</a>
-          <button type="button" className="grid h-11 w-11 place-items-center rounded-xl text-white ring-1 ring-white/15 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((v) => !v)}>
+          <button ref={toggleRef} type="button" className="grid h-11 w-11 place-items-center rounded-xl text-white ring-1 ring-white/15 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((v) => !v)}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
       {open && (
-        <div id="mobile-nav" className="absolute inset-x-0 top-full h-[calc(100dvh-var(--header-h))] overflow-y-auto bg-ink-950/98 px-5 pb-10 pt-4 lg:hidden">
+        <div id="mobile-nav" className="fixed inset-x-0 bottom-0 z-50 overflow-y-auto border-t border-white/10 bg-ink-950 px-5 pb-10 pt-4 lg:hidden" style={{ top: "var(--header-h)", backgroundColor: "#0B1117" }}>
           <nav aria-label="Mobile" className="flex flex-col">
             {LINKS.map((l, i) => (
-              <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)} className="flex items-baseline gap-4 border-b border-white/10 py-5 font-display text-3xl font-semibold text-white">
+              <a key={l.href} ref={i === 0 ? firstLinkRef : undefined} href={l.href} onClick={(e) => go(e, l.href)} className="flex items-baseline gap-4 border-b border-white/10 py-5 font-display text-3xl font-semibold text-white">
                 <span className="font-mono text-xs text-amber-500">0{i + 1}</span>
                 {l.label}
               </a>

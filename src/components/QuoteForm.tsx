@@ -5,13 +5,14 @@ import { BUSINESS, SERVICE_OPTIONS, TOWN_OPTIONS } from "../data";
 type Fields = { name: string; phone: string; email: string; town: string; postcode: string; service: string; preferredContact: string; details: string; website: string; consent: boolean };
 type Errors = Partial<Record<keyof Fields, string>>;
 
-const EMPTY: Fields = { name: "", phone: "", email: "", town: "Douglas", postcode: "", service: "", preferredContact: "Phone", details: "", website: "", consent: false };
+const EMPTY: Fields = { name: "", phone: "", email: "", town: "", postcode: "", service: "", preferredContact: "Phone", details: "", website: "", consent: false };
 
 function validate(f: Fields): Errors {
   const e: Errors = {};
   if (f.name.trim().length < 2) e.name = "Please enter your full name.";
   if (f.phone.replace(/\D/g, "").length < 6) e.phone = "Please enter a phone number Dan can reach you on.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = "Please enter a valid email address.";
+  if (!f.town) e.town = "Please choose your town or area.";
   if (!f.service) e.service = "Please choose a service, or “Other Electrical Work”.";
   if (f.details.trim().length < 5) e.details = "Please tell Dan a little about the job (at least a few words).";
   if (!f.consent) e.consent = "Please tick to agree to be contacted about your enquiry.";
@@ -82,8 +83,8 @@ export function QuoteForm({ service, onServiceChange, onNavigate }: { service: s
       <div className="container-x relative grid gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-14">
         <div>
           <p className="eyebrow reveal text-amber-400">Get a quote</p>
-          <h2 className="reveal mt-3 text-4xl font-bold leading-[1.05] sm:text-5xl" style={{ ["--d" as string]: "70ms" }}>Tell Dan what you need.</h2>
-          <p className="reveal mt-5 max-w-md text-lg text-slate-300" style={{ ["--d" as string]: "140ms" }}>Free, no-obligation quotes. Fill in the form, or reach Dan directly using any of the options below.</p>
+          <h2 id="quote-heading" tabIndex={-1} className="reveal mt-3 outline-none text-4xl font-bold leading-[1.05] sm:text-5xl" style={{ ["--d" as string]: "70ms" }}>Tell Dan what you need.</h2>
+          <p className="reveal mt-5 max-w-md text-lg text-slate-300" style={{ ["--d" as string]: "140ms" }}>Free, no-obligation quotes. Fill in the form, or reach Dan directly by phone, WhatsApp or email using the options below.</p>
           <ul className="mt-8 grid gap-3">
             {contacts.map(({ icon: Icon, label, value, href, ext }, i) => {
               const inner = (
@@ -107,7 +108,7 @@ export function QuoteForm({ service, onServiceChange, onNavigate }: { service: s
             <div role="status" className="py-4 text-center">
               <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-amber-500/15 text-amber-600"><CheckCircle2 className="h-9 w-9" aria-hidden="true" /></span>
               <h3 className="mt-5 text-3xl font-bold">Thanks, enquiry received.</h3>
-              <p className="mx-auto mt-3 max-w-sm text-slate-650">Dan will be in touch using your preferred contact method. Keep this reference handy:</p>
+              <p className="mx-auto mt-3 max-w-sm text-slate-650">Your enquiry has reached the wired.co.im enquiry desk and will be passed to Dan, who will be in touch using your preferred contact method. Keep this reference handy:</p>
               <p className="mx-auto mt-5 inline-block rounded-xl bg-ink-900 px-5 py-3 font-mono text-lg font-semibold tracking-wider text-amber-400">{reference}</p>
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 <a href={BUSINESS.phoneHref} className="btn btn-dark"><Phone className="h-4 w-4 text-amber-500" aria-hidden="true" />Call Dan</a>
@@ -118,17 +119,17 @@ export function QuoteForm({ service, onServiceChange, onNavigate }: { service: s
           ) : (
             <form onSubmit={submit} noValidate className="grid gap-5">
               <div className="grid gap-5 sm:grid-cols-2">
-                <Field id="q-name" label="Full name *" error={errors.name}><input id="q-name" className="field" autoComplete="name" value={f.name} onChange={(e) => set("name", e.target.value)} {...a11y("name")} /></Field>
-                <Field id="q-phone" label="Phone number *" error={errors.phone}><input id="q-phone" className="field" type="tel" inputMode="tel" autoComplete="tel" value={f.phone} onChange={(e) => set("phone", e.target.value)} {...a11y("phone")} /></Field>
+                <Field id="q-name" label="Full name *" error={errors.name}><input id="q-name" name="name" className="field" required aria-required="true" autoComplete="name" value={f.name} onChange={(e) => set("name", e.target.value)} {...a11y("name")} /></Field>
+                <Field id="q-phone" label="Phone number *" error={errors.phone}><input id="q-phone" name="phone" className="field" required aria-required="true" type="tel" inputMode="tel" autoComplete="tel" value={f.phone} onChange={(e) => set("phone", e.target.value)} {...a11y("phone")} /></Field>
               </div>
-              <Field id="q-email" label="Email address *" error={errors.email}><input id="q-email" className="field" type="email" inputMode="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} {...a11y("email")} /></Field>
+              <Field id="q-email" label="Email address *" error={errors.email}><input id="q-email" name="email" className="field" required aria-required="true" type="email" inputMode="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} {...a11y("email")} /></Field>
               <div className="grid gap-5 sm:grid-cols-2">
-                <Field id="q-town" label="Town / area"><select id="q-town" className="field" value={f.town} onChange={(e) => set("town", e.target.value)}>{TOWN_OPTIONS.map((t) => <option key={t}>{t}</option>)}</select></Field>
+                <Field id="q-town" label="Town / area *" error={errors.town}><select id="q-town" name="town" className="field" required aria-required="true" value={f.town} onChange={(e) => set("town", e.target.value)} {...a11y("town")}><option value="">Select town / area…</option>{TOWN_OPTIONS.map((t) => <option key={t}>{t}</option>)}</select></Field>
                 <Field id="q-postcode" label="Postcode (optional)"><input id="q-postcode" className="field" autoComplete="postal-code" placeholder="e.g. IM2 4NN" value={f.postcode} onChange={(e) => set("postcode", e.target.value)} /></Field>
               </div>
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field id="q-service" label="Service *" error={errors.service}>
-                  <select id="q-service" className="field" value={f.service} onChange={(e) => set("service", e.target.value)} {...a11y("service")}>
+                  <select id="q-service" name="service" className="field" required aria-required="true" value={f.service} onChange={(e) => set("service", e.target.value)} {...a11y("service")}>
                     <option value="">Select a service…</option>
                     {SERVICE_OPTIONS.map((s) => <option key={s}>{s}</option>)}
                   </select>
@@ -136,7 +137,7 @@ export function QuoteForm({ service, onServiceChange, onNavigate }: { service: s
                 <Field id="q-preferredContact" label="Preferred contact"><select id="q-preferredContact" className="field" value={f.preferredContact} onChange={(e) => set("preferredContact", e.target.value)}>{["Phone", "WhatsApp", "Email"].map((c) => <option key={c}>{c}</option>)}</select></Field>
               </div>
               <Field id="q-details" label="Job details *" error={errors.details} hint="What needs doing, and anything useful to know (access, timing, photos you can send later).">
-                <textarea id="q-details" className="field" value={f.details} onChange={(e) => set("details", e.target.value)} {...a11y("details")} />
+                <textarea id="q-details" name="details" className="field" required aria-required="true" value={f.details} onChange={(e) => set("details", e.target.value)} {...a11y("details")} />
               </Field>
 
               <div className="hp" aria-hidden="true">
@@ -146,7 +147,7 @@ export function QuoteForm({ service, onServiceChange, onNavigate }: { service: s
 
               <div>
                 <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-slate-650">
-                  <input id="q-consent" type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-amber-600" checked={f.consent} onChange={(e) => set("consent", e.target.checked)} {...a11y("consent")} />
+                  <input id="q-consent" name="consent" type="checkbox" required aria-required="true" className="mt-0.5 h-5 w-5 shrink-0 accent-amber-600" checked={f.consent} onChange={(e) => set("consent", e.target.checked)} {...a11y("consent")} />
                   <span>I agree to be contacted about my enquiry, as set out in the <a href="/privacy" onClick={(e) => { e.preventDefault(); onNavigate("/privacy"); }} className="font-semibold text-slate-900 underline decoration-amber-600 underline-offset-4">Privacy Policy</a>.</span>
                 </label>
                 {errors.consent && <p id="consent-err" role="alert" className="mt-1.5 flex items-start gap-1.5 text-sm font-medium text-red-700"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{errors.consent}</p>}
@@ -157,7 +158,7 @@ export function QuoteForm({ service, onServiceChange, onNavigate }: { service: s
               <button type="submit" disabled={status === "sending"} className="btn btn-amber w-full !py-4 text-base disabled:cursor-wait disabled:opacity-75">
                 {status === "sending" ? <><Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />Sending…</> : <><Send className="h-4 w-4" aria-hidden="true" />Request a Free Quote</>}
               </button>
-              <p className="text-center text-xs text-slate-500">Your details go to Dan only, and are used to reply to your enquiry.</p>
+              <p className="text-center text-xs leading-relaxed text-slate-500">Form enquiries are received by the wired.co.im enquiry desk (site operator David Shelley) via Resend, then handled and forwarded so Dan can reply. To reach Dan directly, call or WhatsApp {BUSINESS.phoneDisplay} or email {BUSINESS.email}.</p>
             </form>
           )}
         </div>

@@ -15,6 +15,18 @@ import { useReveal } from "./components/useReveal";
 
 const isPrivacy = (p: string) => p.replace(/\/+$/, "") === "/privacy";
 
+const HEAD = {
+  home: { title: "Electrician Isle of Man | Wired Electrical Services, Douglas", url: "https://wired.co.im/", og: "Wired Electrical Services — Electrician on the Isle of Man" },
+  privacy: { title: "Privacy Policy | Wired Electrical Services", url: "https://wired.co.im/privacy", og: "Privacy Policy | Wired Electrical Services" },
+};
+
+function setHead(h: (typeof HEAD)["home"]) {
+  document.title = h.title;
+  document.querySelector('link[rel="canonical"]')?.setAttribute("href", h.url);
+  document.querySelector('meta[property="og:url"]')?.setAttribute("content", h.url);
+  document.querySelector('meta[property="og:title"]')?.setAttribute("content", h.og);
+}
+
 function scrollToHash(hash: string) {
   if (!hash || hash === "#") { window.scrollTo({ top: 0 }); return; }
   const el = document.getElementById(hash.slice(1));
@@ -34,7 +46,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = privacy ? "Privacy Policy | Wired Electrical Services" : "Electrician Isle of Man | Wired Electrical Services, Douglas";
+    setHead(privacy ? HEAD.privacy : HEAD.home);
     if (!privacy && window.location.hash) setTimeout(() => scrollToHash(window.location.hash), 60);
   }, [privacy]);
 
@@ -56,15 +68,16 @@ export default function App() {
     setService(title);
     window.history.replaceState({}, "", "/#quote");
     scrollToHash("#quote");
+    window.setTimeout(() => document.getElementById("quote-heading")?.focus({ preventScroll: true }), 0);
   }, []);
 
   return (
     <>
-      <Header onNavigate={navigate} />
+      <Header onNavigate={navigate} solid={privacy} />
       {privacy ? (
         <Privacy onNavigate={navigate} />
       ) : (
-        <main id="main">
+        <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
           <Services onEnquire={enquire} />
           <Why />
