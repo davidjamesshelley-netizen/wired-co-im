@@ -5,8 +5,8 @@ export const BUSINESS = {
   whatsapp: "https://wa.me/447624489966",
   email: "wired@manx.net",
   emailHref: "mailto:wired@manx.net",
-  address: "Millenium Court, Douglas, Isle of Man, IM2 4NN",
-  addressShort: "Millenium Court, Douglas, IM2 4NN",
+  address: "Millennium Court, Douglas, Isle of Man, IM2 4NN",
+  addressShort: "Millennium Court, Douglas, IM2 4NN",
   facebook: "https://www.facebook.com/electricianisleofman/",
 } as const;
 
