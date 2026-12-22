@@ -16,7 +16,7 @@ import { useReveal } from "./components/useReveal";
 const isPrivacy = (p: string) => p.replace(/\/+$/, "") === "/privacy";
 
 const HEAD = {
-  home: { title: "Electrician Isle of Man | Wired Electrical Services, Douglas", url: "https://wired.co.im/", og: "Wired Electrical Services — Electrician on the Isle of Man" },
+  home: { title: "Electrical Services on the Isle of Man | Wired Electrical", url: "https://wired.co.im/", og: "Wired Electrical Services — Electrician on the Isle of Man" },
   privacy: { title: "Privacy Policy | Wired Electrical Services", url: "https://wired.co.im/privacy", og: "Privacy Policy | Wired Electrical Services" },
 };
 
