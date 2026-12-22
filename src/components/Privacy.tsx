@@ -7,13 +7,13 @@ export function Privacy({ onNavigate }: { onNavigate: (href: string) => void }) 
   return (
     <main id="main" tabIndex={-1} className="outline-none on-light bg-alabaster pb-24 pt-[calc(var(--header-h)+3rem)]">
       <div className="container-x max-w-3xl">
-        <a href="/" onClick={(e) => { e.preventDefault(); onNavigate("/"); }} className="inline-flex min-h-11 items-center gap-2 font-semibold text-slate-900 hover:text-amber-700"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Back to home</a>
-        <p className="eyebrow mt-6 text-amber-700">Legal</p>
+        <a href="/" onClick={(e) => { e.preventDefault(); onNavigate("/"); }} className="inline-flex min-h-11 items-center gap-2 font-semibold text-slate-900 hover:text-brand-redDark"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Back to home</a>
+        <p className="eyebrow mt-6 text-brand-redDark">Legal</p>
         <h1 className="mt-2 text-4xl font-bold text-slate-900 sm:text-5xl">Privacy Policy</h1>
         <p className="mt-4 text-sm text-slate-500">Last updated: December 2026</p>
 
         <h2 className={h}>Who we are</h2>
-        <p className={p}>Wired Electrical Services (&ldquo;we&rdquo;, &ldquo;Dan&rdquo;) is an electrical services business based at {BUSINESS.address}. You can contact Dan directly at <a className="font-semibold underline decoration-amber-600 underline-offset-4" href={BUSINESS.emailHref}>{BUSINESS.email}</a> or on {BUSINESS.phoneDisplay}.</p>
+        <p className={p}>Wired Electrical Services (&ldquo;we&rdquo;, &ldquo;Dan&rdquo;) is an electrical services business based at {BUSINESS.address}. You can contact Dan directly at <a className="font-semibold underline decoration-brand-red underline-offset-4" href={BUSINESS.emailHref}>{BUSINESS.email}</a> or on {BUSINESS.phoneDisplay}.</p>
 
         <h2 className={h}>What we collect</h2>
         <p className={p}>When you use the quote form we collect the details you enter: your name, phone number, email address, town, optional postcode, the service you are interested in, your preferred contact method and the job details you write. We also receive basic technical information needed to deliver and protect the form (for example, to prevent spam).</p>
@@ -23,7 +23,7 @@ export function Privacy({ onNavigate }: { onNavigate: (href: string) => void }) 
 
         <h2 className={h}>Who sees it</h2>
         <p className={p}>Quote-form enquiries submitted on wired.co.im are emailed directly to Wired Electrical Services (Dan) at wired@manx.net using Resend, a transactional email provider. The website is hosted on Cloudflare. These providers process data only to deliver the service. We do not otherwise share your details with third parties unless the law requires it.</p>
-        <p className={p}>If you would rather contact Dan directly, call or WhatsApp <a className="font-semibold underline decoration-amber-600 underline-offset-4" href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a> or email <a className="font-semibold underline decoration-amber-600 underline-offset-4" href={BUSINESS.emailHref}>{BUSINESS.email}</a>. Calls, WhatsApp messages and emails go to Wired Electrical Services, not through the website.</p>
+        <p className={p}>If you would rather contact Dan directly, call or WhatsApp <a className="font-semibold underline decoration-brand-red underline-offset-4" href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a> or email <a className="font-semibold underline decoration-brand-red underline-offset-4" href={BUSINESS.emailHref}>{BUSINESS.email}</a>. Calls, WhatsApp messages and emails go to Wired Electrical Services, not through the website.</p>
 
         <h2 className={h}>Legal basis and retention</h2>
         <p className={p}>We process your details because you asked us to contact you (consent) and to take steps at your request before a contract. We keep enquiries only as long as needed to deal with them and for reasonable business and legal record-keeping, then delete them.</p>
