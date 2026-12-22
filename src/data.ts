@@ -64,5 +64,5 @@ export const FAQS = [
   { q: "Can you upgrade or add lighting in my home?", a: "Yes. That includes pendants, spotlights and downlights, dimmer upgrades, LED strip and bookshelf feature lighting, and outdoor, security and garden lighting." },
   { q: "Will you keep my home tidy?", a: "Keeping the job clean and tidy is a priority. Customers regularly describe the service as “no fuss, no mess”." },
   { q: "What should I do about an urgent electrical fault?", a: "Call or WhatsApp Dan on 07624 489966 and explain the problem. If there is a burning smell, smoke, sparking or anyone at risk, switch off at the consumer unit if it is safe to do so and call 999." },
-  { q: "How can I get in touch with Dan?", a: "Call 07624 489966, message on WhatsApp, or email wired@manx.net to reach Dan directly. You can also use the quote form on this page: form enquiries are received by the wired.co.im enquiry desk (site operator David Shelley) and passed on so Dan can reply." },
+  { q: "How can I get in touch with Dan?", a: "Call 07624 489966, message on WhatsApp, or email wired@manx.net to reach Dan directly. You can also use the quote form on this page, which emails the enquiry directly to Dan at Wired Electrical Services." },
 ] as const;

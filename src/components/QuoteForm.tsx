@@ -108,7 +108,7 @@ export function QuoteForm({ service, onServiceChange, onNavigate }: { service: s
             <div role="status" className="py-4 text-center">
               <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-amber-500/15 text-amber-600"><CheckCircle2 className="h-9 w-9" aria-hidden="true" /></span>
               <h3 className="mt-5 text-3xl font-bold">Thanks, enquiry received.</h3>
-              <p className="mx-auto mt-3 max-w-sm text-slate-650">Your enquiry has reached the wired.co.im enquiry desk and will be passed to Dan, who will be in touch using your preferred contact method. Keep this reference handy:</p>
+              <p className="mx-auto mt-3 max-w-sm text-slate-650">Your enquiry has been emailed directly to Dan at Wired Electrical Services, who will be in touch using your preferred contact method. Keep this reference handy:</p>
               <p className="mx-auto mt-5 inline-block rounded-xl bg-ink-900 px-5 py-3 font-mono text-lg font-semibold tracking-wider text-amber-400">{reference}</p>
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 <a href={BUSINESS.phoneHref} className="btn btn-dark"><Phone className="h-4 w-4 text-amber-500" aria-hidden="true" />Call Dan</a>
@@ -158,7 +158,7 @@ export function QuoteForm({ service, onServiceChange, onNavigate }: { service: s
               <button type="submit" disabled={status === "sending"} className="btn btn-amber w-full !py-4 text-base disabled:cursor-wait disabled:opacity-75">
                 {status === "sending" ? <><Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />Sending…</> : <><Send className="h-4 w-4" aria-hidden="true" />Request a Free Quote</>}
               </button>
-              <p className="text-center text-xs leading-relaxed text-slate-500">Form enquiries are received by the wired.co.im enquiry desk (site operator David Shelley) via Resend, then handled and forwarded so Dan can reply. To reach Dan directly, call or WhatsApp {BUSINESS.phoneDisplay} or email {BUSINESS.email}.</p>
+              <p className="text-center text-xs leading-relaxed text-slate-500">Form enquiries are emailed directly to Dan at Wired Electrical Services (wired@manx.net). To reach Dan directly, call or WhatsApp {BUSINESS.phoneDisplay} or email {BUSINESS.email}.</p>
             </form>
           )}
         </div>

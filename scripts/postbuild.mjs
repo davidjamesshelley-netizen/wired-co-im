@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const dist = join(dirname(fileURLToPath(import.meta.url)), "..", "dist");
 const TITLE = "Privacy Policy | Wired Electrical Services";
 const URL = "https://wired.co.im/privacy";
-const DESC = "How Wired Electrical Services and the wired.co.im enquiry desk handle quote-form enquiries, cookies and your personal data.";
+const DESC = "How Wired Electrical Services handles quote-form enquiries, cookies and your personal data.";
 
 let html = readFileSync(join(dist, "index.html"), "utf8");
 const swaps = [
