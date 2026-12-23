@@ -29,7 +29,7 @@ interface LeadBody {
   consent?: unknown;
 }
 
-const DEFAULT_TO = "david.james.shelley@gmail.com";
+const ALLOWED_RECIPIENT = "wired@manx.net";
 const DEFAULT_FROM = "Wired Electrical Services <leads@wired.co.im>";
 const DEFAULT_FALLBACK_FROM = "Wired Electrical Services <noreply@manxbespoke.com>";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -138,7 +138,10 @@ ${rows.map(([k, v]) => `<tr><td style="padding:8px 0;width:150px;color:#475569;f
 <p style="margin:22px 0 0;color:#475569;font-size:13px">Reply to this email to respond directly to ${esc(name)}.</p></td></tr>
 </table></td></tr></table></body></html>`;
 
-  const to = (env.LEAD_TO_EMAIL || DEFAULT_TO).trim();
+  // Dan-only delivery: send solely to wired@manx.net. If LEAD_TO_EMAIL is missing or
+  // differs, fail closed without contacting the email provider. No fallback recipient.
+  const configuredTo = (env.LEAD_TO_EMAIL || "").trim().toLowerCase();
+  if (configuredTo !== ALLOWED_RECIPIENT) return json({ ok: false, error: "Lead recipient is not configured." }, 502);
   const primaryFrom = env.RESEND_FROM_EMAIL || DEFAULT_FROM;
   const fallbackFrom = env.RESEND_FALLBACK_FROM || DEFAULT_FALLBACK_FROM;
 
@@ -146,7 +149,7 @@ ${rows.map(([k, v]) => `<tr><td style="padding:8px 0;width:150px;color:#475569;f
     fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: [to], reply_to: email, subject, html, text }),
+      body: JSON.stringify({ from, to: [ALLOWED_RECIPIENT], reply_to: email, subject, html, text }),
     });
 
   try {

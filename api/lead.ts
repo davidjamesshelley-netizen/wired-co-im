@@ -73,7 +73,13 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "Email delivery is not configured yet. Please call 07624 489966." }, { status: 502 });
   }
 
-  const toEmail = process.env.LEAD_TO_EMAIL || "david.james.shelley@gmail.com";
+  // Dan-only delivery: send solely to wired@manx.net. If LEAD_TO_EMAIL is missing or
+  // differs, fail closed without contacting the email provider. No fallback recipient.
+  const ALLOWED_RECIPIENT = "wired@manx.net";
+  const configuredTo = (process.env.LEAD_TO_EMAIL || "").trim().toLowerCase();
+  if (configuredTo !== ALLOWED_RECIPIENT) {
+    return Response.json({ ok: false, error: "Lead recipient is not configured." }, { status: 502 });
+  }
   const primaryFrom = process.env.RESEND_FROM_EMAIL || "Wired Electrical Services <noreply@manxbespoke.com>";
   const fallbackFrom = process.env.RESEND_FALLBACK_FROM || "Wired Electrical Services <noreply@manxbespoke.com>";
   const reference = makeReference();
@@ -127,7 +133,7 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         from,
-        to: [toEmail],
+        to: [ALLOWED_RECIPIENT],
         reply_to: email,
         subject,
         text,
