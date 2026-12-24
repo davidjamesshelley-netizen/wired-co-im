@@ -40,6 +40,19 @@ export function Services({ onEnquire }: { onEnquire: (title: string) => void }) 
                   <span className="grid h-12 w-12 place-items-center rounded-xl bg-ink-900 text-brand-lime transition-colors duration-300 group-hover:bg-brand-lime group-hover:text-ink-950"><ServiceIcon kind={s.icon} /></span>
                   <span className="font-mono text-xs font-semibold text-slate-400">{String(i + 1).padStart(2, "0")}</span>
                 </div>
+                {s.id === "sockets-switches" && (
+                  <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-alabaster">
+                    <img
+                      src="/images/sections/wired-svc-sockets.webp"
+                      alt="Brushed-steel UK wall socket with USB ports and matching dimmer switch flush-mounted on a clean wall"
+                      width={960}
+                      height={720}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[4/3] h-auto w-full object-cover object-center"
+                    />
+                  </div>
+                )}
                 <h3 className="mt-5 text-[1.2rem] font-semibold leading-snug text-slate-900">{s.title}</h3>
                 <p className="mt-2.5 flex-1 text-[0.95rem] leading-relaxed text-slate-650">{s.blurb}</p>
                 <button type="button" onClick={() => onEnquire(s.title)} aria-label={`Enquire about ${s.title}`} className="mt-5 inline-flex min-h-11 items-center gap-2 self-start rounded-lg text-[0.95rem] font-semibold text-slate-900 transition-colors hover:text-brand-redDark">
