@@ -36,7 +36,7 @@ export function FAQ() {
                 </h3>
                 <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                   <div className="overflow-hidden">
-                    <p className={`px-6 pb-6 text-[1.02rem] leading-relaxed text-slate-650 sm:px-8 ${isOpen ? "" : "invisible"}`}>{f.a}</p>
+                    <p className={`wired-faq-panel px-6 pb-6 text-[1.02rem] leading-relaxed text-slate-650 sm:px-8 ${isOpen ? "opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-1.5"}`}>{f.a}</p>
                   </div>
                 </div>
               </div>
