@@ -6,6 +6,7 @@ type Fields = { name: string; town: string; phone: string; email: string; detail
 type Errors = Partial<Record<keyof Fields | "contact", string>>;
 
 const EMPTY: Fields = { name: "", town: "", phone: "", email: "", details: "", website: "", consent: false };
+const CONTACT_ERR_ID = "piv-contact-err";
 
 function validate(f: Fields): Errors {
   const e: Errors = {};
@@ -41,7 +42,15 @@ export function PivEnquiryForm({ onNavigate }: { onNavigate: (href: string) => v
     setF((p) => ({ ...p, [k]: v }));
     setErrors((p) => ({ ...p, [k]: undefined, contact: undefined }));
   };
-  const a11y = (k: keyof Fields) => ({ "aria-invalid": errors[k] ? true : undefined, "aria-describedby": errors[k] || (k === "phone" && errors.contact) ? `${k}-err` : undefined }) as const;
+  const inputA11y = (inputId: string, k: keyof Fields) => {
+    const fieldErr = errors[k];
+    const contactErr = !!errors.contact && (k === "phone" || k === "email");
+    const invalid = !!(fieldErr || contactErr);
+    let describedBy: string | undefined;
+    if (fieldErr) describedBy = `${inputId}-err`;
+    else if (contactErr) describedBy = CONTACT_ERR_ID;
+    return { "aria-invalid": invalid ? true : undefined, "aria-describedby": describedBy } as const;
+  };
 
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
@@ -50,7 +59,7 @@ export function PivEnquiryForm({ onNavigate }: { onNavigate: (href: string) => v
     setErrors(errs);
     const first = Object.keys(errs)[0];
     if (first) {
-      const focusId = first === "contact" ? "piv-phone" : `piv-${first}`;
+      const focusId = first === "contact" ? "piv-phone" : first === "consent" ? "piv-consent" : `piv-${first}`;
       document.getElementById(focusId)?.focus();
       return;
     }
@@ -104,19 +113,25 @@ export function PivEnquiryForm({ onNavigate }: { onNavigate: (href: string) => v
           ) : (
             <form onSubmit={submit} noValidate className="grid gap-5">
               <Field id="piv-name" label="Name *" error={errors.name}>
-                <input id="piv-name" name="name" className="field" required autoComplete="name" value={f.name} onChange={(e) => set("name", e.target.value)} {...a11y("name")} />
+                <input id="piv-name" name="name" className="field" required autoComplete="name" value={f.name} onChange={(e) => set("name", e.target.value)} {...inputA11y("piv-name", "name")} />
               </Field>
               <Field id="piv-town" label="Town or postcode *" error={errors.town}>
-                <input id="piv-town" name="town" className="field" required autoComplete="address-level2" placeholder="e.g. Douglas or IM2 4NN" value={f.town} onChange={(e) => set("town", e.target.value)} {...a11y("town")} />
+                <input id="piv-town" name="town" className="field" required autoComplete="address-level2" placeholder="e.g. Douglas or IM2 4NN" value={f.town} onChange={(e) => set("town", e.target.value)} {...inputA11y("piv-town", "town")} />
               </Field>
               <div className="grid gap-5 sm:grid-cols-2">
-                <Field id="piv-phone" label="Phone" error={errors.phone || errors.contact} hint="Phone or email — at least one required.">
-                  <input id="piv-phone" name="phone" className="field" type="tel" inputMode="tel" autoComplete="tel" value={f.phone} onChange={(e) => set("phone", e.target.value)} {...a11y("phone")} />
+                <Field id="piv-phone" label="Phone" error={errors.phone} hint="Phone or email — at least one required.">
+                  <input id="piv-phone" name="phone" className="field" type="tel" inputMode="tel" autoComplete="tel" value={f.phone} onChange={(e) => set("phone", e.target.value)} {...inputA11y("piv-phone", "phone")} />
                 </Field>
                 <Field id="piv-email" label="Email" error={errors.email}>
-                  <input id="piv-email" name="email" className="field" type="email" inputMode="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} {...a11y("email")} />
+                  <input id="piv-email" name="email" className="field" type="email" inputMode="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} {...inputA11y("piv-email", "email")} />
                 </Field>
               </div>
+              {errors.contact && (
+                <p id={CONTACT_ERR_ID} role="alert" aria-live="polite" className="-mt-2 flex items-start gap-1.5 text-sm font-medium text-red-700">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  {errors.contact}
+                </p>
+              )}
               <Field id="piv-details" label="Short description (optional)" hint="e.g. where you notice condensation, property type, any questions.">
                 <textarea id="piv-details" name="details" className="field !min-h-[5.5rem]" value={f.details} onChange={(e) => set("details", e.target.value)} />
               </Field>

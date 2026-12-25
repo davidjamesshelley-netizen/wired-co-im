@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowDown, ArrowLeft } from "lucide-react";
 import { PivEnquiryForm } from "./PivEnquiryForm";
 
 const BEFORE_SRC = "/images/Wired-PIV-Man-Before-Possible-After-Background.jpg";
@@ -41,6 +41,13 @@ export function HeatedPiv({ onNavigate }: { onNavigate: (href: string) => void }
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-400">
             Heated PIV is not room heating. It does not replace your radiators or heating system. It is not a fix for a leak, rising damp, or structural moisture problems — those need a different investigation.
           </p>
+          <a
+            href="/heated-piv#piv-enquiry"
+            onClick={(e) => { e.preventDefault(); onNavigate("/heated-piv#piv-enquiry"); }}
+            className="btn btn-primary mt-8 inline-flex w-full max-w-md sm:w-auto"
+          >
+            Jump to the PIV enquiry form <ArrowDown className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
       </div>
 

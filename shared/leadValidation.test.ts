@@ -48,18 +48,37 @@ describe("validateLeadBody — homepage quote (unchanged rules)", () => {
 describe("validateLeadBody — heated PIV form", () => {
   const base = { formType: "heated-piv", name: "Sam Taylor", town: "IM2 4NN", website: "" };
 
-  it("accepts phone-only", () => {
-    const r = validateLeadBody({ ...base, phone: "07624 489966", email: "" });
-    expect(r).toMatchObject({ kind: "heated-piv" });
+  it("accepts phone-only with consent", () => {
+    const r = validateLeadBody({ ...base, phone: "07624 489966", email: "", consent: true });
+    expect(r).toMatchObject({ kind: "heated-piv", consent: true });
   });
 
-  it("accepts email-only", () => {
-    const r = validateLeadBody({ ...base, phone: "", email: "sam@example.com" });
-    expect(r).toMatchObject({ kind: "heated-piv" });
+  it("accepts email-only with consent", () => {
+    const r = validateLeadBody({ ...base, phone: "", email: "sam@example.com", consent: true });
+    expect(r).toMatchObject({ kind: "heated-piv", consent: true });
+  });
+
+  it("rejects PIV submission without contact consent", () => {
+    expect(validateLeadBody({ ...base, phone: "07624489966", consent: false })).toMatchObject({
+      status: 400,
+      error: "Please agree to be contacted about this enquiry.",
+    });
+    expect(validateLeadBody({ ...base, phone: "07624489966" })).toMatchObject({ status: 400 });
   });
 
   it("rejects missing town and missing both contact methods", () => {
-    expect(validateLeadBody({ ...base, town: "", phone: "07624489966" })).toMatchObject({ status: 400 });
-    expect(validateLeadBody({ ...base, phone: "", email: "" })).toMatchObject({ status: 400 });
+    expect(validateLeadBody({ ...base, town: "", phone: "07624489966", consent: true })).toMatchObject({ status: 400 });
+    expect(validateLeadBody({ ...base, phone: "", email: "", consent: true })).toMatchObject({ status: 400 });
+  });
+
+  it("does not require consent on homepage quote submissions", () => {
+    const r = validateLeadBody({
+      name: "Alex Morgan",
+      phone: "07624489966",
+      email: "alex@example.com",
+      details: "Need a socket fitted.",
+      website: "",
+    });
+    expect(r).toMatchObject({ kind: "quote" });
   });
 });

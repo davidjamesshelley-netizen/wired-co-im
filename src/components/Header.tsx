@@ -11,7 +11,7 @@ const LINKS = [
   { href: "/#faq", label: "FAQ" },
 ];
 
-export function Header({ onNavigate, solid = false }: { onNavigate: (href: string) => void; solid?: boolean }) {
+export function Header({ onNavigate, solid = false, quoteCtaHref = "/#quote" }: { onNavigate: (href: string) => void; solid?: boolean; quoteCtaHref?: string }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -73,7 +73,7 @@ export function Header({ onNavigate, solid = false }: { onNavigate: (href: strin
             <Phone className="h-4 w-4 text-brand-lime" aria-hidden="true" />
             {BUSINESS.phoneDisplay}
           </a>
-          <a href="/#quote" onClick={(e) => go(e, "/#quote")} className="btn btn-primary hidden !min-h-[2.6rem] !px-5 sm:inline-flex">Get a Quote</a>
+          <a href={quoteCtaHref} onClick={(e) => go(e, quoteCtaHref)} className="btn btn-primary hidden !min-h-[2.6rem] !px-5 sm:inline-flex">Get a Quote</a>
           <button ref={toggleRef} type="button" className="grid h-11 w-11 place-items-center rounded-xl text-white ring-1 ring-white/15 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((v) => !v)}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -91,7 +91,7 @@ export function Header({ onNavigate, solid = false }: { onNavigate: (href: strin
             ))}
           </nav>
           <div className="mt-8 grid gap-3">
-            <a href="/#quote" onClick={(e) => go(e, "/#quote")} className="btn btn-primary">Get a Free Quote</a>
+            <a href={quoteCtaHref} onClick={(e) => go(e, quoteCtaHref)} className="btn btn-primary">Get a Free Quote</a>
             <a href={BUSINESS.phoneHref} className="btn btn-ghost font-mono">Call {BUSINESS.phoneDisplay}</a>
           </div>
         </div>

@@ -77,6 +77,9 @@ export function validateLeadBody(body: LeadBody): ValidationResult {
     if (email.length > 0 && !EMAIL_RE.test(email)) {
       return { error: "Please provide a valid email address, or leave it blank and use your phone number.", status: 400 };
     }
+    if (!consent) {
+      return { error: "Please agree to be contacted about this enquiry.", status: 400 };
+    }
     return { kind: "heated-piv", name, phone, email, town, details, consent };
   }
 

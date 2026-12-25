@@ -53,7 +53,7 @@ export default function App() {
 
   useEffect(() => {
     setHead(privacy ? HEAD.privacy : heatedPiv ? HEAD.heatedPiv : HEAD.home);
-    if (!subpage && window.location.hash) setTimeout(() => scrollToHash(window.location.hash), 60);
+    if (window.location.hash) setTimeout(() => scrollToHash(window.location.hash), 60);
   }, [privacy, heatedPiv, subpage]);
 
   const navigate = useCallback((href: string) => {
@@ -79,7 +79,7 @@ export default function App() {
 
   return (
     <>
-      <Header onNavigate={navigate} solid={subpage} />
+      <Header onNavigate={navigate} solid={subpage} quoteCtaHref={heatedPiv ? "/heated-piv#piv-enquiry" : "/#quote"} />
       {privacy ? (
         <Privacy onNavigate={navigate} />
       ) : heatedPiv ? (
@@ -96,7 +96,13 @@ export default function App() {
         </main>
       )}
       <Footer onNavigate={navigate} />
-      <MobileBar onQuote={() => (privacy ? navigate("/#quote") : scrollToHash("#quote"))} />
+      <MobileBar
+        onQuote={() => {
+          if (privacy) navigate("/#quote");
+          else if (heatedPiv) navigate("/heated-piv#piv-enquiry");
+          else scrollToHash("#quote");
+        }}
+      />
       <CookieBanner onNavigate={navigate} />
     </>
   );
