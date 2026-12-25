@@ -101,6 +101,17 @@ export function QuoteForm({ service, onServiceChange, onNavigate }: { service: s
               );
             })}
           </ul>
+          <div className="reveal mt-6 hidden overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] lg:block" style={{ ["--d" as string]: "260ms" }}>
+            <img
+              src="/images/sections/wired-quote.webp"
+              alt="Clean modern domestic electrical consumer unit with neatly organised circuits and conduit"
+              width={720}
+              height={900}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/5] h-auto w-full object-cover object-center"
+            />
+          </div>
         </div>
 
         <div className="on-light reveal rounded-3xl bg-white p-6 text-slate-900 shadow-[0_40px_80px_-30px_rgba(0,0,0,.7)] sm:p-9" style={{ ["--d" as string]: "100ms" }}>

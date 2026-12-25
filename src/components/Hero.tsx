@@ -76,6 +76,16 @@ export function Hero() {
         <aside aria-label="At a glance" className="reveal relative hidden lg:block" style={{ ["--d" as string]: "200ms" }}>
           <div className="absolute -inset-6 rounded-[2rem] bg-brand-lime/10 blur-3xl" aria-hidden="true" />
           <div className="relative rounded-3xl bg-gradient-to-b from-ink-800 to-ink-900 p-6 shadow-glow ring-1 ring-white/10">
+            <figure className="mb-5 overflow-hidden rounded-2xl ring-1 ring-white/10">
+              <img
+                src="/images/sections/wired-hero.webp"
+                alt="Qualified electrician inspecting a modern white residential consumer unit fuse box in a bright hallway"
+                width={1200}
+                height={675}
+                decoding="async"
+                className="aspect-[16/9] h-auto w-full object-cover object-center"
+              />
+            </figure>
             <ConsumerUnit />
             <dl className="grid grid-cols-2 gap-3">
               {METRICS.map(({ icon: Icon, big, label, sub }) => (
