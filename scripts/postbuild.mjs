@@ -18,6 +18,7 @@ const swaps = [
   [/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${TITLE}" />`],
   [/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${DESC}" />`],
   [/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${TITLE}" />`],
+  [/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${DESC}" />`],
 ];
 for (const [re, rep] of swaps) {
   if (re.test(html)) html = html.replace(re, rep);

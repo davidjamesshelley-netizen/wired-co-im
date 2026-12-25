@@ -36,8 +36,8 @@ export function CookieBanner({ onNavigate }: { onNavigate: (href: string) => voi
             See our <a href="/privacy" onClick={(e) => { e.preventDefault(); onNavigate("/privacy"); }} className="font-semibold text-white underline decoration-brand-red underline-offset-4">Privacy Policy</a>.
           </p>
           <div className="mt-2.5 flex gap-2 sm:mt-4">
-            <button type="button" onClick={() => choose("all")} className="btn btn-primary !min-h-10 flex-1 !px-3 !py-2 text-sm sm:!min-h-11 sm:flex-none sm:!px-5">Accept</button>
-            <button type="button" onClick={() => choose("essential")} className="btn btn-ghost !min-h-10 flex-1 !px-3 !py-2 text-sm sm:!min-h-11 sm:flex-none sm:!px-5">Essential only</button>
+            <button type="button" onClick={() => choose("all")} className="btn btn-primary !min-h-11 flex-1 !px-3 !py-2 text-sm sm:flex-none sm:!px-5">Accept</button>
+            <button type="button" onClick={() => choose("essential")} className="btn btn-ghost !min-h-11 flex-1 !px-3 !py-2 text-sm sm:flex-none sm:!px-5">Essential only</button>
           </div>
         </div>
       </div>
