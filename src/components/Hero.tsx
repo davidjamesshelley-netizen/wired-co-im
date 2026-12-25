@@ -51,29 +51,29 @@ export function Hero() {
       <CircuitBackdrop />
       <div className="container-x relative grid gap-12 pb-20 sm:pb-28 lg:grid-cols-[1.15fr_.85fr] lg:items-center lg:gap-14 lg:pb-32">
         <div>
-          <p className="reveal inline-flex max-w-full items-center gap-2.5 rounded-full border border-brand-red/50 bg-brand-red/15 py-1.5 pl-2.5 pr-4 text-[0.8rem] font-medium text-red-50">
+          <p className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-brand-red/50 bg-brand-red/15 py-1.5 pl-2.5 pr-4 text-[0.8rem] font-medium text-red-50">
             <Star className="h-4 w-4 shrink-0 fill-brand-lime text-brand-lime" aria-hidden="true" />
             <span>100% Recommended on Facebook · Douglas, Isle of Man</span>
           </p>
-          <h1 className="reveal mt-6 text-[2.6rem] font-bold leading-[1.02] sm:text-6xl lg:text-[4.4rem]" style={{ ["--d" as string]: "80ms" }}>
+          <h1 className="mt-6 text-[2.6rem] font-bold leading-[1.02] sm:text-6xl lg:text-[4.4rem]">
             Electrical work done <span className="relative whitespace-nowrap text-brand-lime">right<svg className="absolute -bottom-1 left-0 w-full" viewBox="0 0 200 10" fill="none" aria-hidden="true" preserveAspectRatio="none"><path d="M2 7c40-6 100-6 196-1" stroke="#C82F25" strokeWidth="3" strokeLinecap="round" /></svg></span>, first time, across the Isle&nbsp;of&nbsp;Man.
           </h1>
-          <p className="reveal mt-6 max-w-xl text-lg leading-relaxed text-slate-300 sm:text-xl" style={{ ["--d" as string]: "160ms" }}>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300 sm:text-xl">
             Dan at Wired Electrical Services provides high quality electrical works for homes and businesses island-wide. Prompt, tidy and fairly priced, with you dealing directly with the electrician who does the job.
           </p>
-          <div className="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ ["--d" as string]: "240ms" }}>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href="#quote" className="btn btn-primary">Request a Free Quote <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
             <a href={BUSINESS.phoneHref} className="btn btn-ghost"><Phone className="h-4 w-4 text-brand-lime" aria-hidden="true" />Call {BUSINESS.phoneDisplay}</a>
             <a href={BUSINESS.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><MessageCircle className="h-4 w-4 text-brand-lime" aria-hidden="true" />WhatsApp Dan</a>
           </div>
-          <ul className="reveal mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400" style={{ ["--d" as string]: "320ms" }}>
+          <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400">
             {["Domestic & commercial", "Smart heating & lighting", "Fault finding"].map((t) => (
               <li key={t} className="flex items-center gap-2"><Check className="h-4 w-4 text-brand-lime" aria-hidden="true" />{t}</li>
             ))}
           </ul>
         </div>
 
-        <aside aria-label="At a glance" className="reveal relative hidden lg:block" style={{ ["--d" as string]: "200ms" }}>
+        <aside aria-label="At a glance" className="relative hidden lg:block">
           <div className="absolute -inset-6 rounded-[2rem] bg-brand-lime/10 blur-3xl" aria-hidden="true" />
           <div className="relative rounded-3xl bg-gradient-to-b from-ink-800 to-ink-900 p-6 shadow-glow ring-1 ring-white/10">
             <figure className="mb-5 overflow-hidden rounded-2xl ring-1 ring-white/10">
