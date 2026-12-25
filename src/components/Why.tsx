@@ -8,10 +8,23 @@ export function Why() {
     <section id="why-wired" className="noise relative isolate overflow-hidden bg-ink-950 py-20 text-white sm:py-28">
       <div className="grid-bg absolute inset-0 opacity-70" aria-hidden="true" />
       <div className="container-x relative">
-        <div className="max-w-2xl">
-          <p className="eyebrow reveal text-brand-lime">Why choose Dan</p>
-          <h2 className="reveal mt-3 text-4xl font-bold leading-[1.05] sm:text-5xl" style={{ ["--d" as string]: "70ms" }}>The kind of electrician you&rsquo;re glad you called.</h2>
-          <p className="reveal mt-5 text-lg text-slate-300" style={{ ["--d" as string]: "140ms" }}>We didn&rsquo;t write these four promises. They come from what Dan&rsquo;s customers keep saying.</p>
+        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-12">
+          <div className="max-w-2xl">
+            <p className="eyebrow reveal text-brand-lime">Why choose Dan</p>
+            <h2 className="reveal mt-3 text-4xl font-bold leading-[1.05] sm:text-5xl" style={{ ["--d" as string]: "70ms" }}>The kind of electrician you&rsquo;re glad you called.</h2>
+            <p className="reveal mt-5 text-lg text-slate-300" style={{ ["--d" as string]: "140ms" }}>We didn&rsquo;t write these four promises. They come from what Dan&rsquo;s customers keep saying.</p>
+          </div>
+          <figure className="reveal overflow-hidden rounded-2xl ring-1 ring-white/15" style={{ ["--d" as string]: "160ms" }}>
+            <img
+              src="/images/sections/wired-why-dan.webp"
+              alt="Organised electrician tool bag with insulated screwdrivers and copper cable laid neatly on a clean dust sheet"
+              width={1080}
+              height={720}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[3/2] h-auto w-full object-cover object-center"
+            />
+          </figure>
         </div>
 
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:gap-5">

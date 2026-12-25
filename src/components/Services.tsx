@@ -12,6 +12,33 @@ const CATEGORIES: { id: CategoryId; label: string; ids?: string[] }[] = [
   { id: "power-safety", label: "Power & Safety", ids: ["sockets-switches", "fault-finding", "renovation-electrics", "safety-maintenance"] },
 ];
 
+const SERVICE_IMAGES: Record<string, { src: string; alt: string }> = {
+  "smart-thermostat": {
+    src: "/images/sections/wired-svc-thermostat.webp",
+    alt: "Modern smart heating thermostat mounted neatly on a bright plaster hallway wall",
+  },
+  "ceiling-lighting": {
+    src: "/images/sections/wired-svc-lighting.webp",
+    alt: "Recessed warm LED ceiling downlights and minimalist pendant light over a dining table",
+  },
+  "outdoor-lighting": {
+    src: "/images/sections/wired-svc-outdoor.webp",
+    alt: "Warm exterior wall up-and-down lights and low path lighting illuminating a house entrance at dusk",
+  },
+  "sockets-switches": {
+    src: "/images/sections/wired-svc-sockets.webp",
+    alt: "Brushed-steel UK wall socket with USB ports and matching dimmer switch flush-mounted on a clean wall",
+  },
+  "renovation-electrics": {
+    src: "/images/sections/wired-svc-renovation.webp",
+    alt: "Renovated modern kitchen with under-cabinet warm LED strip lighting, recessed spots and brushed-steel sockets",
+  },
+  "ev-charger": {
+    src: "/images/sections/wired-svc-ev.webp",
+    alt: "Compact matte-black home EV wall charger mounted on a residential driveway wall beside a parked electric car",
+  },
+};
+
 export function Services({ onEnquire }: { onEnquire: (title: string) => void }) {
   const [activeCat, setActiveCat] = useState<CategoryId>("all");
 
@@ -83,6 +110,19 @@ export function Services({ onEnquire }: { onEnquire: (title: string) => void }) 
                   <span className="grid h-12 w-12 place-items-center rounded-xl bg-ink-900 text-brand-lime transition-colors duration-300 group-hover:bg-brand-lime group-hover:text-ink-950"><ServiceIcon kind={s.icon} /></span>
                   <span className="font-mono text-xs font-semibold text-slate-400">{String(i + 1).padStart(2, "0")}</span>
                 </div>
+                {SERVICE_IMAGES[s.id] && (
+                  <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-alabaster">
+                    <img
+                      src={SERVICE_IMAGES[s.id].src}
+                      alt={SERVICE_IMAGES[s.id].alt}
+                      width={960}
+                      height={720}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[4/3] h-auto w-full object-cover object-center"
+                    />
+                  </div>
+                )}
                 <h3 className="mt-5 text-[1.2rem] font-semibold leading-snug text-slate-900">{s.title}</h3>
                 <p className="mt-2.5 flex-1 text-[0.95rem] leading-relaxed text-slate-650">{s.blurb}</p>
                 <button type="button" onClick={() => onEnquire(s.title)} aria-label={`Enquire about ${s.title}`} className="mt-5 inline-flex min-h-11 items-center gap-2 self-start rounded-lg text-[0.95rem] font-semibold text-slate-900 transition-colors hover:text-brand-redDark">
