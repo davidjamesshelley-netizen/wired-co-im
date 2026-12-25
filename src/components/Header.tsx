@@ -57,7 +57,7 @@ export function Header({ onNavigate, solid = false }: { onNavigate: (href: strin
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${solid || scrolled || open ? "bg-ink-950 shadow-[0_1px_0_rgba(255,255,255,.08),0_8px_24px_-12px_rgba(0,0,0,.6)]" : "bg-transparent"}`} style={{ height: "var(--header-h)" }}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-brand-lime focus:px-4 focus:py-2 focus:font-semibold focus:text-ink-950">Skip to content</a>
       <div className="container-x flex h-full items-center justify-between gap-4">
-        <a href="/" onClick={(e) => go(e, "/")} aria-label="Wired Electrical Services, home"><Logo /></a>
+        <a href="/" onClick={(e) => go(e, "/")} aria-label="Wired Electrical Services, home" className="inline-flex min-h-11 items-center"><Logo /></a>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {LINKS.map((l) => (
@@ -73,7 +73,7 @@ export function Header({ onNavigate, solid = false }: { onNavigate: (href: strin
             <Phone className="h-4 w-4 text-brand-lime" aria-hidden="true" />
             {BUSINESS.phoneDisplay}
           </a>
-          <a href="/#quote" onClick={(e) => go(e, "/#quote")} className="btn btn-primary hidden !min-h-[2.6rem] !px-5 sm:inline-flex">Get a Quote</a>
+          <a href="/#quote" onClick={(e) => go(e, "/#quote")} className="btn btn-primary hidden !min-h-11 !px-5 sm:inline-flex">Get a Quote</a>
           <button ref={toggleRef} type="button" className="grid h-11 w-11 place-items-center rounded-xl text-white ring-1 ring-white/15 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((v) => !v)}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

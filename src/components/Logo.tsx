@@ -17,9 +17,9 @@ export function Logo({ light = true }: { light?: boolean }) {
   const size = "h-10 w-auto object-contain sm:h-11 md:h-12";
   return light ? (
     <img
-      src="/images/wired-logo-badge.png"
-      width={878}
-      height={351}
+      src="/images/wired-logo-badge-360.webp"
+      width={360}
+      height={144}
       alt="Wired Electrical Services"
       decoding="async"
       className={`${size} rounded-xl shadow-sm ring-1 ring-white/15`}

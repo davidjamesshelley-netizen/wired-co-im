@@ -82,6 +82,7 @@ export function Hero() {
                 alt="Qualified electrician inspecting a modern white residential consumer unit fuse box in a bright hallway"
                 width={1200}
                 height={675}
+                fetchPriority="high"
                 decoding="async"
                 className="aspect-[16/9] h-auto w-full object-cover object-center"
               />
