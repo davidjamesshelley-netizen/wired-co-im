@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { SERVICES } from "../data";
 import { ServiceIcon } from "./ServiceIcon";
 
-export function Services({ onEnquire }: { onEnquire: (title: string) => void }) {
+export function Services({ onEnquire, onNavigate }: { onEnquire: (title: string) => void; onNavigate: (href: string) => void }) {
   return (
     <section id="services" className="on-light relative bg-alabaster py-20 sm:py-28">
       <div className="container-x">
@@ -42,6 +42,18 @@ export function Services({ onEnquire }: { onEnquire: (title: string) => void }) 
                 </div>
                 <h3 className="mt-5 text-[1.2rem] font-semibold leading-snug text-slate-900">{s.title}</h3>
                 <p className="mt-2.5 flex-1 text-[0.95rem] leading-relaxed text-slate-650">{s.blurb}</p>
+                {s.id === "piv" && (
+                  <p className="mt-3 text-[0.9rem] leading-relaxed text-slate-650">
+                    <a
+                      href="/heated-piv"
+                      onClick={(e) => { e.preventDefault(); onNavigate("/heated-piv"); }}
+                      className="font-semibold text-brand-redDark underline decoration-brand-red/40 underline-offset-4 transition hover:text-brand-red hover:decoration-brand-red"
+                    >
+                      Heated PIV supply and installation
+                    </a>
+                    <span className="text-slate-500"> — plain-language guide and enquiry form.</span>
+                  </p>
+                )}
                 <button type="button" onClick={() => onEnquire(s.title)} aria-label={`Enquire about ${s.title}`} className="mt-5 inline-flex min-h-11 items-center gap-2 self-start rounded-lg text-[0.95rem] font-semibold text-slate-900 transition-colors hover:text-brand-redDark">
                   Enquire <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                 </button>
