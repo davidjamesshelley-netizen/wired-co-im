@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), "..", "dist");
 
-/** @param {string} html */
+/** @param {string} baseHtml */
 function writeRoute(baseHtml, { slug, title, url, desc, stripLdJson }) {
   let html = baseHtml;
   const swaps = [
@@ -17,6 +17,7 @@ function writeRoute(baseHtml, { slug, title, url, desc, stripLdJson }) {
     [/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${title}" />`],
     [/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${desc}" />`],
     [/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${title}" />`],
+    [/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${desc}" />`],
   ];
   for (const [re, rep] of swaps) {
     if (re.test(html)) html = html.replace(re, rep);

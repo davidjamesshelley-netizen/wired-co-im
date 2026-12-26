@@ -6,7 +6,7 @@ import { openCookiePreferences } from "./CookieBanner";
 const QUICK = [["Services", "/#services"], ["Why Dan", "/#why-wired"], ["Reviews", "/#reviews"], ["Areas", "/#areas"], ["FAQ", "/#faq"], ["Get a Quote", "/#quote"]];
 
 export function Footer({ onNavigate }: { onNavigate: (href: string) => void }) {
-  const link = "inline-flex min-h-9 items-center text-slate-300 transition-colors hover:text-brand-lime";
+  const link = "inline-flex min-h-11 items-center text-slate-300 transition-colors hover:text-brand-lime";
   return (
     <footer className="bg-ink-950 pt-16 text-slate-300">
       <div className="container-x grid gap-12 pb-12 md:grid-cols-[1.3fr_.7fr_1fr]">
