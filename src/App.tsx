@@ -11,13 +11,17 @@ import { Footer } from "./components/Footer";
 import { MobileBar } from "./components/MobileBar";
 import { CookieBanner } from "./components/CookieBanner";
 import { Privacy } from "./components/Privacy";
+import { HeatedPiv } from "./components/HeatedPiv";
 import { useReveal } from "./components/useReveal";
 
-const isPrivacy = (p: string) => p.replace(/\/+$/, "") === "/privacy";
+const norm = (p: string) => p.replace(/\/+$/, "") || "/";
+const isPrivacy = (p: string) => norm(p) === "/privacy";
+const isHeatedPiv = (p: string) => norm(p) === "/heated-piv";
 
 const HEAD = {
   home: { title: "Electrical Services on the Isle of Man | Wired Electrical", url: "https://wired.co.im/", og: "Wired Electrical Services — Electrician on the Isle of Man" },
   privacy: { title: "Privacy Policy | Wired Electrical Services", url: "https://wired.co.im/privacy", og: "Privacy Policy | Wired Electrical Services" },
+  heatedPiv: { title: "Heated PIV Supply & Installation | Wired Electrical Services", url: "https://wired.co.im/heated-piv", og: "Heated PIV — Isle of Man homes | Wired Electrical Services" },
 };
 
 function setHead(h: (typeof HEAD)["home"]) {
@@ -37,7 +41,9 @@ export default function App() {
   const [path, setPath] = useState(window.location.pathname);
   const [service, setService] = useState("");
   const privacy = isPrivacy(path);
-  useReveal(privacy);
+  const heatedPiv = isHeatedPiv(path);
+  const subpage = privacy || heatedPiv;
+  useReveal(subpage);
 
   useEffect(() => {
     const onPop = () => setPath(window.location.pathname);
@@ -46,9 +52,9 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    setHead(privacy ? HEAD.privacy : HEAD.home);
-    if (!privacy && window.location.hash) setTimeout(() => scrollToHash(window.location.hash), 60);
-  }, [privacy]);
+    setHead(privacy ? HEAD.privacy : heatedPiv ? HEAD.heatedPiv : HEAD.home);
+    if (window.location.hash) setTimeout(() => scrollToHash(window.location.hash), 60);
+  }, [privacy, heatedPiv, subpage]);
 
   const navigate = useCallback((href: string) => {
     const [rawPath, hash = ""] = href.split("#");
@@ -73,13 +79,15 @@ export default function App() {
 
   return (
     <>
-      <Header onNavigate={navigate} solid={privacy} />
+      <Header onNavigate={navigate} solid={subpage} quoteCtaHref={heatedPiv ? "/heated-piv#piv-enquiry" : "/#quote"} />
       {privacy ? (
         <Privacy onNavigate={navigate} />
+      ) : heatedPiv ? (
+        <HeatedPiv onNavigate={navigate} />
       ) : (
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
-          <Services onEnquire={enquire} />
+          <Services onEnquire={enquire} onNavigate={navigate} />
           <Why />
           <Reviews />
           <Areas />
@@ -88,7 +96,13 @@ export default function App() {
         </main>
       )}
       <Footer onNavigate={navigate} />
-      <MobileBar onQuote={() => (privacy ? navigate("/#quote") : scrollToHash("#quote"))} />
+      <MobileBar
+        onQuote={() => {
+          if (privacy) navigate("/#quote");
+          else if (heatedPiv) navigate("/heated-piv#piv-enquiry");
+          else scrollToHash("#quote");
+        }}
+      />
       <CookieBanner onNavigate={navigate} />
     </>
   );

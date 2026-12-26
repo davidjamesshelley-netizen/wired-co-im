@@ -1,4 +1,11 @@
-const EMAIL_RE = /^[^s@]+@[^s@]+.[^s@]+$/;
+import {
+  ALLOWED_RECIPIENT,
+  buildResendRecipients,
+  resolveRecipient,
+  validateLeadBody,
+  type PivValidation,
+  type QuoteValidation,
+} from "../shared/leadValidation.ts";
 
 function escapeHtml(str: string): string {
   return str
@@ -22,6 +29,66 @@ function makeReference(): string {
   return `WRD-${y}${m}${d}-${suffix}`;
 }
 
+function buildEmailContent(v: QuoteValidation | PivValidation, reference: string) {
+  const isPiv = v.kind === "heated-piv";
+  const service = isPiv ? "Heated PIV enquiry" : v.service;
+  const town = v.town;
+  const postcode = isPiv ? "" : v.postcode;
+  const phone = v.phone || "—";
+  const email = v.email || "—";
+  const preferredContact = isPiv
+    ? v.phone && v.email
+      ? "Phone or email"
+      : v.email
+        ? "Email"
+        : "Phone"
+    : v.preferredContact;
+  const details = v.details || (isPiv ? "—" : v.details);
+
+  const isTest = /test/i.test(`${v.name} ${email} ${details}`);
+  const subject = `${isTest ? "[TEST] " : ""}[Wired.co.im] ${service} enquiry from ${v.name} (${town})`;
+
+  const text = [
+    `New quote enquiry from wired.co.im`,
+    `Reference: ${reference}`,
+    `Name: ${v.name}`,
+    `Phone: ${phone}`,
+    `Email: ${email}`,
+    `Town / Area: ${town}${postcode ? ` (${postcode})` : ""}`,
+    `Service: ${service}`,
+    `Preferred Contact: ${preferredContact}`,
+    ``,
+    isPiv ? `Description:` : `Job Details:`,
+    details,
+  ].join("\n");
+
+  const html = `
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; color: #0f172a;">
+      <div style="background: #0b1117; color: #f8fafc; padding: 20px 24px; border-radius: 10px 10px 0 0; border-bottom: 3px solid #f59e0b;">
+        <h1 style="margin: 0; font-size: 18px; letter-spacing: 0.04em;">WIRED ELECTRICAL SERVICES — NEW LEAD</h1>
+        <p style="margin: 6px 0 0; font-size: 13px; color: #cbd5e1;">Reference: <strong>${escapeHtml(reference)}</strong></p>
+      </div>
+      <div style="padding: 24px; background: #ffffff; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 10px 10px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <tr><td style="padding: 6px 0; color: #64748b; width: 150px;">Name</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(v.name)}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b;">Phone</td><td style="padding: 6px 0;">${phone !== "—" ? `<a href="tel:${escapeHtml(phone)}">${escapeHtml(phone)}</a>` : "—"}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b;">Email</td><td style="padding: 6px 0;">${email !== "—" ? `<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>` : "—"}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b;">Location</td><td style="padding: 6px 0;">${escapeHtml(town)}${postcode ? ` (${escapeHtml(postcode)})` : ""}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b;">Service</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(service)}</td></tr>
+          <tr><td style="padding: 6px 0; color: #64748b;">Preferred Contact</td><td style="padding: 6px 0;">${escapeHtml(preferredContact)}</td></tr>
+        </table>
+        <div style="margin-top: 18px; padding: 14px 16px; background: #f8fafc; border-left: 3px solid #f59e0b; border-radius: 4px;">
+          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 6px;">${isPiv ? "Description" : "Job Details"}</div>
+          <div style="white-space: pre-wrap; font-size: 14px; line-height: 1.55;">${escapeHtml(details)}</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const replyTo = v.email && v.email !== "—" ? v.email : undefined;
+  return { subject, text, html, replyTo };
+}
+
 export async function OPTIONS() {
   return new Response(null, {
     status: 204,
@@ -41,32 +108,9 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "Invalid JSON payload." }, { status: 400 });
   }
 
-  const website = String(body.website ?? "").trim();
-  if (website.length > 0) {
-    return Response.json({ ok: true, reference: "WRD-SPAM" }, { status: 200 });
-  }
-
-  const name = String(body.name ?? "").trim();
-  const phone = String(body.phone ?? "").trim();
-  const email = String(body.email ?? "").trim();
-  const town = String(body.town ?? "Isle of Man").trim() || "Isle of Man";
-  const postcode = String(body.postcode ?? "").trim();
-  const service = String(body.service ?? "General Electrical Enquiry").trim() || "General Electrical Enquiry";
-  const preferredContact = String(body.preferredContact ?? "Phone").trim() || "Phone";
-  const details = String(body.details ?? "").trim();
-
-  if (name.length < 2) {
-    return Response.json({ ok: false, error: "Please enter your name." }, { status: 400 });
-  }
-  if (phone.length < 6) {
-    return Response.json({ ok: false, error: "Please enter a valid phone number." }, { status: 400 });
-  }
-  if (!EMAIL_RE.test(email)) {
-    return Response.json({ ok: false, error: "Please enter a valid email address." }, { status: 400 });
-  }
-  if (details.length < 5) {
-    return Response.json({ ok: false, error: "Please tell us a little about the electrical work you need." }, { status: 400 });
-  }
+  const validated = validateLeadBody(body);
+  if (validated === "spam") return Response.json({ ok: true, reference: "WRD-SPAM" }, { status: 200 });
+  if ("error" in validated) return Response.json({ ok: false, error: validated.error }, { status: validated.status });
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -75,70 +119,26 @@ export async function POST(request: Request) {
 
   // Dan-only delivery: send solely to wired@manx.net. If LEAD_TO_EMAIL is missing or
   // differs, fail closed without contacting the email provider. No fallback recipient.
-  const ALLOWED_RECIPIENT = "wired@manx.net";
-  const configuredTo = (process.env.LEAD_TO_EMAIL || "").trim().toLowerCase();
-  if (configuredTo !== ALLOWED_RECIPIENT) {
+  if (!resolveRecipient(process.env.LEAD_TO_EMAIL)) {
     return Response.json({ ok: false, error: "Lead recipient is not configured." }, { status: 502 });
   }
+
+  const reference = makeReference();
+  const { subject, text, html, replyTo } = buildEmailContent(validated, reference);
   const primaryFrom = process.env.RESEND_FROM_EMAIL || "Wired Electrical Services <noreply@manxbespoke.com>";
   const fallbackFrom = process.env.RESEND_FALLBACK_FROM || "Wired Electrical Services <noreply@manxbespoke.com>";
-  const reference = makeReference();
-
-  const isTest = /test/i.test(`${name} ${email} ${details}`);
-  const subject = `${isTest ? "[TEST] " : ""}[Wired.co.im] ${service} enquiry from ${name} (${town})`;
-
-  const text = [
-    `New quote enquiry from wired.co.im`,
-    `Reference: ${reference}`,
-    `Name: ${name}`,
-    `Phone: ${phone}`,
-    `Email: ${email}`,
-    `Town / Area: ${town}${postcode ? ` (${postcode})` : ""}`,
-    `Service: ${service}`,
-    `Preferred Contact: ${preferredContact}`,
-    ``,
-    `Job Details:`,
-    details,
-  ].join("\n");
-
-  const html = `
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; color: #0f172a;">
-      <div style="background: #0b1117; color: #f8fafc; padding: 20px 24px; border-radius: 10px 10px 0 0; border-bottom: 3px solid #f59e0b;">
-        <h1 style="margin: 0; font-size: 18px; letter-spacing: 0.04em;">WIRED ELECTRICAL SERVICES — NEW LEAD</h1>
-        <p style="margin: 6px 0 0; font-size: 13px; color: #cbd5e1;">Reference: <strong>${escapeHtml(reference)}</strong></p>
-      </div>
-      <div style="padding: 24px; background: #ffffff; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 10px 10px;">
-        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-          <tr><td style="padding: 6px 0; color: #64748b; width: 150px;">Name</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(name)}</td></tr>
-          <tr><td style="padding: 6px 0; color: #64748b;">Phone</td><td style="padding: 6px 0;"><a href="tel:${escapeHtml(phone)}">${escapeHtml(phone)}</a></td></tr>
-          <tr><td style="padding: 6px 0; color: #64748b;">Email</td><td style="padding: 6px 0;"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
-          <tr><td style="padding: 6px 0; color: #64748b;">Location</td><td style="padding: 6px 0;">${escapeHtml(town)}${postcode ? ` (${escapeHtml(postcode)})` : ""}</td></tr>
-          <tr><td style="padding: 6px 0; color: #64748b;">Service</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(service)}</td></tr>
-          <tr><td style="padding: 6px 0; color: #64748b;">Preferred Contact</td><td style="padding: 6px 0;">${escapeHtml(preferredContact)}</td></tr>
-        </table>
-        <div style="margin-top: 18px; padding: 14px 16px; background: #f8fafc; border-left: 3px solid #f59e0b; border-radius: 4px;">
-          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-bottom: 6px;">Job Details</div>
-          <div style="white-space: pre-wrap; font-size: 14px; line-height: 1.55;">${escapeHtml(details)}</div>
-        </div>
-      </div>
-    </div>
-  `;
+  const to = buildResendRecipients();
 
   async function sendViaResend(from: string) {
+    const payload: Record<string, unknown> = { from, to, subject, text, html };
+    if (replyTo) payload.reply_to = replyTo;
     return fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        from,
-        to: [ALLOWED_RECIPIENT],
-        reply_to: email,
-        subject,
-        text,
-        html,
-      }),
+      body: JSON.stringify(payload),
     });
   }
 
@@ -157,3 +157,5 @@ export async function POST(request: Request) {
 
   return Response.json({ ok: true, reference, delivered: true }, { status: 200 });
 }
+
+export { ALLOWED_RECIPIENT, resolveRecipient };
